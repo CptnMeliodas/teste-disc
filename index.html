@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teste de Perfil Comportamental DISC — Britagem Vogelsanger</title>
+<style>
+  :root{
+    --azul:#1F3864; --azul-claro:#2E5395; --cinza:#F4F6FA; --borda:#D6DCE8;
+    --d:#B03A2E; --i:#C98A1B; --s:#4E7C4A; --c:#1F3864;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{font-family:Arial, Helvetica, sans-serif; background:var(--cinza); color:#222; line-height:1.5;}
+  .wrap{max-width:860px; margin:0 auto; padding:24px 16px 60px;}
+  header.top{background:var(--azul); color:#fff; padding:22px 16px; text-align:center;}
+  header.top h1{font-size:22px; letter-spacing:.5px;}
+  header.top p{font-size:13px; opacity:.85; margin-top:4px;}
+  .card{background:#fff; border:1px solid var(--borda); border-radius:8px; padding:24px; margin-top:20px;}
+  h2{color:var(--azul); font-size:18px; margin-bottom:12px;}
+  h3{color:var(--azul); font-size:15px; margin:18px 0 8px;}
+  p{margin-bottom:10px; font-size:14px;}
+  ul{margin:0 0 10px 20px; font-size:14px;}
+  li{margin-bottom:4px;}
+  label.fld{display:block; font-size:13px; font-weight:bold; color:var(--azul); margin:12px 0 4px;}
+  input[type=text], select{width:100%; max-width:420px; padding:9px 10px; border:1px solid var(--borda); border-radius:6px; font-size:14px; font-family:Arial;}
+  button.btn{background:var(--azul); color:#fff; border:none; border-radius:6px; padding:12px 26px; font-size:15px; font-family:Arial; cursor:pointer; margin-top:16px;}
+  button.btn:hover{background:var(--azul-claro);}
+  button.btn.sec{background:#fff; color:var(--azul); border:1px solid var(--azul);}
+  .hidden{display:none;}
+  /* blocos do teste */
+  .progresso{position:sticky; top:0; background:var(--cinza); padding:10px 0; z-index:5;}
+  .barra{height:8px; background:#E0E5EF; border-radius:4px; overflow:hidden;}
+  .barra div{height:100%; width:0; background:var(--azul); transition:width .2s;}
+  .prog-txt{font-size:12px; color:#555; margin-top:4px;}
+  .bloco{background:#fff; border:1px solid var(--borda); border-radius:8px; padding:16px 18px; margin-top:14px;}
+  .bloco.err{border-color:var(--d); box-shadow:0 0 0 2px rgba(176,58,46,.15);}
+  .bloco h4{font-size:14px; color:var(--azul); margin-bottom:8px;}
+  table.tb{width:100%; border-collapse:collapse;}
+  table.tb th{font-size:11px; color:#666; text-transform:uppercase; letter-spacing:.5px; padding:4px 6px; text-align:center; width:70px;}
+  table.tb th.wcol{text-align:left; width:auto;}
+  table.tb td{padding:7px 6px; border-top:1px solid #EEF1F6; font-size:14px;}
+  table.tb td.rad{text-align:center;}
+  table.tb input[type=radio]{width:17px; height:17px; cursor:pointer; accent-color:var(--azul);}
+  .aviso-conflito{font-size:12px; color:var(--d); margin-top:6px; display:none;}
+  /* resultado */
+  .tag{display:inline-block; background:var(--azul); color:#fff; border-radius:4px; padding:2px 10px; font-size:13px; margin-right:6px;}
+  .graficos{display:flex; flex-wrap:wrap; gap:16px; margin:14px 0;}
+  .gbox{flex:1 1 240px; border:1px solid var(--borda); border-radius:8px; padding:10px; text-align:center;}
+  .gbox h4{font-size:13px; color:var(--azul); margin-bottom:2px;}
+  .gbox p{font-size:11px; color:#666; margin-bottom:6px;}
+  .adr{margin:6px 0;}
+  .adr .rot{font-size:13px; display:flex; justify-content:space-between;}
+  .adr .tr{height:10px; background:#E0E5EF; border-radius:5px; overflow:hidden; margin-top:3px;}
+  .adr .tr div{height:100%; background:var(--azul);}
+  .nota{font-size:12px; color:#555; background:var(--cinza); border-left:3px solid var(--azul); padding:10px 12px; margin-top:14px;}
+  .res-dim{display:flex; gap:10px; flex-wrap:wrap; margin:10px 0;}
+  .res-dim .pill{flex:1 1 150px; border:1px solid var(--borda); border-radius:8px; padding:10px; text-align:center;}
+  .res-dim .pill b{font-size:22px; display:block;}
+  .res-dim .pill span{font-size:12px; color:#555;}
+  footer{margin-top:30px; text-align:center; font-size:11px; color:#888;}
+  @media print{
+    body{background:#fff;}
+    .no-print, header.top{display:none !important;}
+    .card{border:none; padding:0;}
+    .wrap{max-width:100%; padding:0;}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Teste de Perfil Comportamental — DISC</h1>
+  <p>Britagem Vogelsanger • Uso interno • Desenvolvimento de equipe</p>
+</header>
+<div class="wrap">
+
+  <!-- TELA 1: INSTRUÇÕES -->
+  <section id="tela-intro" class="card">
+    <h2>Antes de começar</h2>
+    <p>Este questionário identifica seu <b>estilo comportamental predominante</b> segundo o modelo DISC (Dominância, Influência, Estabilidade e Conformidade). Ele mostra <b>como você tende a agir e se comunicar</b> — não mede competência, inteligência ou desempenho, e <b>não existe perfil certo ou errado</b>.</p>
+    <ul>
+      <li>São <b>28 blocos</b> com 4 características cada. Tempo estimado: <b>15 a 20 minutos</b>.</li>
+      <li>Em cada bloco, marque a característica que <b>MAIS</b> se parece com você e a que <b>MENOS</b> se parece com você (devem ser diferentes).</li>
+      <li>Responda pensando em <b>como você realmente é no dia a dia de trabalho</b>, não em como gostaria de ser.</li>
+      <li>Não pense demais: a primeira impressão costuma ser a mais fiel.</li>
+      <li>O resultado é seu. Ele será usado apenas para desenvolvimento e melhoria da comunicação na equipe.</li>
+    </ul>
+    <label class="fld" for="nome">Nome</label>
+    <input type="text" id="nome" placeholder="Seu nome completo">
+    <label class="fld" for="area">Área / função</label>
+    <select id="area">
+      <option value="">Selecione…</option>
+      <option>Financeiro</option>
+      <option>Suprimentos / Compras</option>
+      <option>Controladoria</option>
+      <option>Processos / Qualidade</option>
+      <option>Gestão / Liderança</option>
+      <option>Administrativo / Atendimento</option>
+      <option>Outra</option>
+    </select>
+    <br>
+    <button class="btn" onclick="iniciar()">Começar o teste</button>
+  </section>
+
+  <!-- TELA 2: TESTE -->
+  <section id="tela-teste" class="hidden">
+    <div class="progresso no-print">
+      <div class="barra"><div id="barra-fill"></div></div>
+      <div class="prog-txt" id="prog-txt">0 de 28 blocos respondidos</div>
+    </div>
+    <div id="blocos"></div>
+    <div class="card no-print">
+      <p id="msg-pendentes" style="color:var(--d); display:none; font-weight:bold;"></p>
+      <button class="btn" onclick="finalizar()">Ver meu resultado</button>
+    </div>
+  </section>
+
+  <!-- TELA 3: RESULTADO -->
+  <section id="tela-resultado" class="hidden">
+    <div class="card">
+      <h2>Resultado — <span id="r-nome"></span></h2>
+      <p style="font-size:13px;color:#555;" id="r-meta"></p>
+      <div id="r-classificacao"></div>
+      <div class="res-dim" id="r-dims"></div>
+      <div class="graficos" id="r-graficos"></div>
+      <div id="r-descricao"></div>
+      <h3>Aderência natural às áreas de trabalho</h3>
+      <p style="font-size:13px;color:#555;">Quanto o seu estilo comportamental converge, em tese, com as demandas típicas de cada área. <b>Aderência não é competência</b>: pessoas de qualquer perfil podem ter alto desempenho em qualquer área — o perfil indica o que tende a custar mais ou menos energia.</p>
+      <div id="r-aderencia"></div>
+      <div class="nota"><b>Leitura responsável:</b> o DISC é uma ferramenta de autoconhecimento e comunicação baseada em autorrelato. Não deve ser usado isoladamente para decisões de contratação, promoção ou desligamento.</div>
+      <div class="no-print" style="margin-top:18px;">
+        <button class="btn" onclick="window.print()">Imprimir / salvar em PDF</button>
+        <button class="btn sec" onclick="copiarResumo()">Copiar resumo para enviar</button>
+        <span id="copiado" style="font-size:12px;color:var(--s);display:none;">Resumo copiado!</span>
+      </div>
+    </div>
+  </section>
+
+  <footer>Britagem Vogelsanger Ltda — material de uso interno. Modelo DISC baseado na teoria de William M. Marston (1928).</footer>
+</div>
+
+<script id="disc-logic">
+/* ===================== DADOS ===================== */
+/* 28 blocos; cada item: [palavra, dimensão]. Ordem das dimensões varia por bloco. */
+var BLOCOS = [
+  [["Decidido","D"],["Comunicativo","I"],["Paciente","S"],["Detalhista","C"]],
+  [["Entusiasmado","I"],["Preciso","C"],["Competitivo","D"],["Calmo","S"]],
+  [["Constante","S"],["Direto","D"],["Cauteloso","C"],["Persuasivo","I"]],
+  [["Organizado","C"],["Leal","S"],["Sociável","I"],["Ousado","D"]],
+  [["Firme","D"],["Otimista","I"],["Tranquilo","S"],["Analítico","C"]],
+  [["Expressivo","I"],["Metódico","C"],["Determinado","D"],["Conciliador","S"]],
+  [["Estável","S"],["Enérgico","D"],["Criterioso","C"],["Envolvente","I"]],
+  [["Disciplinado","C"],["Prestativo","S"],["Animado","I"],["Assertivo","D"]],
+  [["Rápido para decidir","D"],["Inspirador","I"],["Bom ouvinte","S"],["Perfeccionista","C"]],
+  [["Extrovertido","I"],["Rigoroso com regras","C"],["Orientado a resultados","D"],["Cooperativo","S"]],
+  [["Previsível","S"],["Corajoso","D"],["Sistemático","C"],["Popular","I"]],
+  [["Prudente","C"],["Gentil","S"],["Convincente","I"],["Exigente","D"]],
+  [["Independente","D"],["Espontâneo","I"],["Acolhedor","S"],["Lógico","C"]],
+  [["Divertido","I"],["Exato","C"],["Focado em vencer","D"],["Sereno","S"]],
+  [["Moderado","S"],["Impulsionador","D"],["Reservado","C"],["Carismático","I"]],
+  [["Formal","C"],["Compreensivo","S"],["Alegre","I"],["Autoconfiante","D"]],
+  [["Dominante","D"],["Falante","I"],["Tolerante","S"],["Meticuloso","C"]],
+  [["Motivador","I"],["Questionador","C"],["Pioneiro","D"],["Constante na rotina","S"]],
+  [["Discreto","S"],["Objetivo","D"],["Ponderado","C"],["Caloroso","I"]],
+  [["Cuidadoso","C"],["Harmonioso","S"],["Influente","I"],["Ambicioso","D"]],
+  [["Resoluto","D"],["Contagiante","I"],["Persistente","S"],["Investigativo","C"]],
+  [["Amigável","I"],["Padronizado","C"],["Franco","D"],["Equilibrado","S"]],
+  [["Confiável","S"],["Ágil","D"],["Conservador","C"],["Aberto com as pessoas","I"]],
+  [["Racional","C"],["Solidário","S"],["Articulado","I"],["Batalhador","D"]],
+  [["Comandante","D"],["Espirituoso","I"],["Apaziguador","S"],["Escrupuloso","C"]],
+  [["Vibrante","I"],["Estudioso","C"],["Vigoroso","D"],["Zeloso","S"]],
+  [["Apoiador","S"],["Desafiador","D"],["Planejador","C"],["Encantador","I"]],
+  [["Focado na qualidade","C"],["Focado na estabilidade","S"],["Focado em relacionamentos","I"],["Focado em metas","D"]]
+];
+var NB = BLOCOS.length; /* 28 */
+var DIMS = ["D","I","S","C"];
+var NOME_DIM = {D:"Dominância", I:"Influência", S:"Estabilidade", C:"Conformidade"};
+var COR_DIM = {D:"#B03A2E", I:"#C98A1B", S:"#4E7C4A", C:"#1F3864"};
+
+/* ===================== APURAÇÃO ===================== */
+/* answers: array de NB itens {mais: idx 0-3, menos: idx 0-3} */
+function computeScores(answers){
+  var M = {D:0,I:0,S:0,C:0}, L = {D:0,I:0,S:0,C:0};
+  for (var b = 0; b < NB; b++){
+    var a = answers[b];
+    if (!a || a.mais == null || a.menos == null || a.mais === a.menos) return null;
+    M[BLOCOS[b][a.mais][1]]++;
+    L[BLOCOS[b][a.menos][1]]++;
+  }
+  var G3 = {};
+  DIMS.forEach(function(d){ G3[d] = M[d] - L[d]; });
+  return {M:M, L:L, G3:G3};
+}
+
+function classify(G3){
+  var ord = DIMS.slice().sort(function(a,b){ return G3[b]-G3[a] || DIMS.indexOf(a)-DIMS.indexOf(b); });
+  var prim = ord[0], sec = ord[1];
+  if (G3[prim] <= 0) return {tipo:"equilibrado", primario:null, secundario:null, ordem:ord};
+  var temSec = G3[sec] > 0 && G3[sec] >= 3;
+  var intens = G3[prim] >= 10 ? "alta" : (G3[prim] >= 5 ? "moderada" : "leve");
+  return {tipo: temSec ? "combo" : "puro", primario:prim, secundario: temSec ? sec : null, intensidade:intens, ordem:ord};
+}
+
+/* Aderência às áreas: pesos por dimensão (somam 1) */
+var AREAS = [
+  {nome:"Financeiro / Tesouraria", w:{D:.20, I:.15, S:.30, C:.35}, obs:"precisão, rotina estruturada, prazos e conformidade; alguma firmeza para cobrança"},
+  {nome:"Suprimentos / Compras / Negociação", w:{D:.30, I:.30, S:.15, C:.25}, obs:"negociação, orientação a meta e relacionamento com fornecedor, com análise de custo"},
+  {nome:"Controladoria / Análise", w:{D:.25, I:.15, S:.15, C:.45}, obs:"rigor analítico, questionamento de números e independência de opinião"},
+  {nome:"Processos / Qualidade / Padronização", w:{D:.15, I:.10, S:.35, C:.40}, obs:"disciplina, documentação, constância e atenção a detalhe"},
+  {nome:"Gestão / Liderança de equipe", w:{D:.35, I:.30, S:.15, C:.20}, obs:"direção, decisão, influência sobre pessoas e cobrança de resultado"},
+  {nome:"Atendimento / Rotinas administrativas", w:{D:.10, I:.30, S:.35, C:.25}, obs:"constância, cordialidade e cuidado com o procedimento"}
+];
+function aderencia(G3){
+  /* normaliza G3 de [-28..28] para [0..1] */
+  var n = {};
+  DIMS.forEach(function(d){ n[d] = (G3[d] + NB) / (2*NB); });
+  return AREAS.map(function(a){
+    var s = 0; DIMS.forEach(function(d){ s += a.w[d]*n[d]; });
+    return {nome:a.nome, obs:a.obs, score: Math.round(s*100)};
+  }).sort(function(x,y){ return y.score - x.score; });
+}
+
+/* ===================== TEXTOS DOS PERFIS ===================== */
+var PERFIS = {
+D:{titulo:"Dominância (D)", resumo:"Perfil orientado a resultados, desafios e decisão rápida.",
+  forte:["Assume responsabilidade e decide sob pressão","Foca no resultado e no essencial","Enfrenta conflitos e conversas difíceis de frente","Imprime ritmo e senso de urgência na equipe"],
+  atencao:["Pode atropelar processos e pessoas para chegar ao resultado","Impaciência com detalhes, rotina e reuniões longas","Tende a ouvir menos e delegar sem contexto suficiente","Pode ser percebido como duro ou insensível"],
+  pressao:"Sob pressão fica mais impositivo, encurta conversas e pode decidir sozinho sem consultar quem deveria.",
+  comunicacao:"Seja direto e objetivo: comece pela conclusão, apresente opções com prós e contras e evite rodeios. Combine prazos claros.",
+  motivadores:"Autonomia, metas desafiadoras, poder de decisão, resultados visíveis.",
+  ambiente:"Ambientes com variedade, desafio e liberdade para decidir. Sofre em rotinas repetitivas e estruturas engessadas."},
+I:{titulo:"Influência (I)", resumo:"Perfil orientado a pessoas, comunicação e entusiasmo.",
+  forte:["Comunica, engaja e vende ideias com facilidade","Constrói rede de relacionamentos rapidamente","Traz energia e otimismo para a equipe","Lida bem com clientes, fornecedores e negociação relacional"],
+  atencao:["Pode dispersar, começar muito e concluir pouco","Tende a evitar conversas negativas e conflitos diretos","Menor atenção a detalhe, controle e follow-up","Pode priorizar ser aceito em vez de ser preciso"],
+  pressao:"Sob pressão fala mais do que ouve, promete além do que consegue entregar e busca aprovação do grupo.",
+  comunicacao:"Dê espaço para conversa e reconhecimento, mas feche sempre com acordos escritos: o quê, quem e quando.",
+  motivadores:"Reconhecimento público, interação social, novidade, clima positivo.",
+  ambiente:"Ambientes com gente, movimento e visibilidade. Sofre em trabalho isolado e tarefas longas de detalhe."},
+S:{titulo:"Estabilidade (S)", resumo:"Perfil orientado a constância, cooperação e apoio ao grupo.",
+  forte:["Consistente e confiável no longo prazo","Bom ouvinte; acalma conflitos e sustenta o clima da equipe","Persistente: termina o que começa","Executa rotinas e processos com qualidade estável"],
+  atencao:["Resistência a mudanças bruscas e pressa","Dificuldade em dizer não e em se posicionar","Pode acomodar-se ao ritmo atual e evitar riscos necessários","Guarda insatisfações em vez de expressá-las"],
+  pressao:"Sob pressão cede para evitar conflito, silencia discordâncias e pode aceitar sobrecarga sem sinalizar.",
+  comunicacao:"Traga mudanças com antecedência e contexto, pergunte a opinião diretamente (não vai se voluntariar) e garanta segurança para discordar.",
+  motivadores:"Segurança, estabilidade, apreço sincero, tempo para se adaptar, espírito de equipe.",
+  ambiente:"Ambientes previsíveis, com processos claros e relações de confiança. Sofre com mudanças frequentes sem explicação."},
+C:{titulo:"Conformidade (C)", resumo:"Perfil orientado a precisão, qualidade, regras e análise.",
+  forte:["Alto padrão de qualidade e atenção a detalhe","Decide com base em dados e critérios, não em impulso","Cumpre normas, prazos e procedimentos com rigor","Antecipa riscos e enxerga inconsistências que os outros não veem"],
+  atencao:["Perfeccionismo pode atrasar entregas ('ótimo inimigo do bom')","Excesso de crítica — com os outros e consigo","Dificuldade de decidir sem todos os dados","Pode parecer frio ou distante nas relações"],
+  pressao:"Sob pressão trava em análise, endurece com as regras e se fecha, evitando exposição até ter certeza.",
+  comunicacao:"Traga dados, contexto e o porquê das coisas. Dê tempo para analisar antes de cobrar posição. Critique o trabalho, nunca a pessoa, e com fatos.",
+  motivadores:"Qualidade reconhecida, regras claras, tempo para fazer bem-feito, especialização técnica.",
+  ambiente:"Ambientes organizados, com critérios definidos e baixa improvisação. Sofre com decisões de última hora e ambiguidade."}
+};
+var COMBOS = {
+"DI":"Combina foco em resultado com facilidade de influenciar pessoas: perfil típico de quem lidera pelo exemplo e pelo discurso, vende a meta e cobra a entrega. Atenção ao excesso de otimismo nos prazos e à impaciência com quem precisa de mais estrutura.",
+"ID":"Influência com energia de realização: comunica, mobiliza e empurra o grupo para frente. Fecha negócios e abre portas. Atenção à dispersão e ao follow-up — combine sempre quem faz o quê até quando.",
+"DC":"Resultado com rigor técnico: decide rápido, mas quer estar certo. Perfil exigente, de padrão alto, bom para funções que confrontam números e pessoas. Atenção à dureza na crítica e à dificuldade de delegar sem controlar.",
+"CD":"Rigor analítico com firmeza: questiona, audita e sustenta posição com dados, sem medo do confronto. Muito aderente a controladoria e análise crítica. Atenção ao perfeccionismo combinado com impaciência — cobra dos outros o próprio padrão.",
+"DS":"Resultado com constância: menos comum, une senso de urgência com persistência e lealdade à equipe. Executa e conclui. Atenção à tendência de absorver carga demais antes de pedir ajuda.",
+"SD":"Constância com determinação: estável no dia a dia, mas firme quando algo importante está em jogo. Ótimo para operações que exigem regularidade com pulso. Atenção à demora em reagir a mudanças até se sentir seguro.",
+"IS":"Pessoas em primeiro lugar: comunicativo e ao mesmo tempo paciente e leal. Constrói relações duradouras e cuida do clima. Atenção à dificuldade de cobrar, confrontar e dar retorno negativo.",
+"SI":"Apoio com calor humano: colaborador constante que também engaja e acolhe. Sustenta equipes no longo prazo. Atenção a evitar conflito a ponto de esconder problemas.",
+"IC":"Comunicação com critério: raro, une trânsito social com apego à qualidade. Bom para apresentar temas técnicos e representar a área. Atenção à oscilação entre agradar e criticar.",
+"CI":"Precisão que sabe se comunicar: técnico que consegue explicar e convencer. Valioso em funções de análise que exigem interface com muita gente. Atenção ao desgaste em ambientes muito improvisados.",
+"SC":"Constância com precisão: perfil clássico de execução confiável — rotinas, processos, conciliações, documentação. A espinha dorsal operacional de uma equipe. Atenção à resistência silenciosa a mudanças e à dificuldade de se posicionar.",
+"CS":"Precisão com paciência: metódico, minucioso e estável. Excelente para qualidade, conformidade e processos críticos. Atenção ao ritmo mais lento sob prazos agressivos e à tendência de trabalhar isolado."
+};
+</script>
+
+<script>
+/* ===================== INTERFACE ===================== */
+var respostas = [];
+var pessoa = {nome:"", area:"", data:""};
+
+function iniciar(){
+  var nome = document.getElementById("nome").value.trim();
+  var area = document.getElementById("area").value;
+  if (!nome){ alertaCampo("Preencha seu nome antes de começar."); return; }
+  pessoa.nome = nome;
+  pessoa.area = area || "não informada";
+  pessoa.data = new Date().toLocaleDateString("pt-BR");
+  respostas = [];
+  for (var i=0;i<NB;i++) respostas.push({mais:null, menos:null});
+  montarBlocos();
+  document.getElementById("tela-intro").classList.add("hidden");
+  document.getElementById("tela-teste").classList.remove("hidden");
+  window.scrollTo(0,0);
+}
+function alertaCampo(msg){
+  var el = document.getElementById("nome");
+  el.style.borderColor = "#B03A2E";
+  el.placeholder = msg;
+  el.focus();
+}
+
+function montarBlocos(){
+  var cont = document.getElementById("blocos");
+  var html = "";
+  for (var b=0;b<NB;b++){
+    html += '<div class="bloco" id="bloco-'+b+'"><h4>Bloco '+(b+1)+' de '+NB+'</h4>';
+    html += '<table class="tb"><tr><th class="wcol"></th><th>MAIS parecido</th><th>MENOS parecido</th></tr>';
+    for (var w=0;w<4;w++){
+      html += '<tr><td>'+BLOCOS[b][w][0]+'</td>';
+      html += '<td class="rad"><input type="radio" name="mais-'+b+'" onclick="marcar('+b+',\'mais\','+w+')"></td>';
+      html += '<td class="rad"><input type="radio" name="menos-'+b+'" onclick="marcar('+b+',\'menos\','+w+')"></td></tr>';
+    }
+    html += '</table><div class="aviso-conflito" id="conf-'+b+'">A mesma característica não pode ser MAIS e MENOS ao mesmo tempo.</div></div>';
+  }
+  cont.innerHTML = html;
+  atualizarProgresso();
+}
+
+function marcar(b, tipo, w){
+  respostas[b][tipo] = w;
+  var conf = document.getElementById("conf-"+b);
+  if (respostas[b].mais != null && respostas[b].mais === respostas[b].menos){
+    conf.style.display = "block";
+    /* desfaz a marcação atual */
+    respostas[b][tipo] = null;
+    var radios = document.getElementsByName(tipo+"-"+b);
+    for (var i=0;i<radios.length;i++) radios[i].checked = false;
+  } else {
+    conf.style.display = "none";
+  }
+  atualizarProgresso();
+}
+
+function blocoCompleto(b){
+  return respostas[b].mais != null && respostas[b].menos != null && respostas[b].mais !== respostas[b].menos;
+}
+function atualizarProgresso(){
+  var done = 0;
+  for (var b=0;b<NB;b++) if (blocoCompleto(b)) done++;
+  document.getElementById("barra-fill").style.width = (done/NB*100)+"%";
+  document.getElementById("prog-txt").textContent = done+" de "+NB+" blocos respondidos";
+}
+
+function finalizar(){
+  var pend = [];
+  for (var b=0;b<NB;b++){
+    var el = document.getElementById("bloco-"+b);
+    if (!blocoCompleto(b)){ pend.push(b+1); el.classList.add("err"); }
+    else el.classList.remove("err");
+  }
+  var msg = document.getElementById("msg-pendentes");
+  if (pend.length){
+    msg.style.display = "block";
+    msg.textContent = "Faltam os blocos: "+pend.join(", ")+". Complete para ver o resultado.";
+    document.getElementById("bloco-"+(pend[0]-1)).scrollIntoView({behavior:"smooth", block:"center"});
+    return;
+  }
+  msg.style.display = "none";
+  var sc = computeScores(respostas);
+  renderResultado(sc);
+  document.getElementById("tela-teste").classList.add("hidden");
+  document.getElementById("tela-resultado").classList.remove("hidden");
+  window.scrollTo(0,0);
+}
+
+/* ===================== RESULTADO ===================== */
+var ultimoResumo = "";
+
+function svgGrafico(vals, minV, maxV, mid, titulo, sub, invertido){
+  /* vals: {D,I,S,C} — desenha pontos ligados por linha, midline tracejada */
+  var Wd=230, Hd=190, padL=28, padR=10, padT=14, padB=26;
+  var iw = Wd-padL-padR, ih = Hd-padT-padB;
+  function y(v){
+    var t = (v - minV)/(maxV - minV);
+    if (invertido) t = 1 - t;
+    return padT + ih*(1-t);
+  }
+  function x(i){ return padL + iw*(i+0.5)/4; }
+  var s = '<div class="gbox"><h4>'+titulo+'</h4><p>'+sub+'</p>';
+  s += '<svg width="'+Wd+'" height="'+Hd+'" viewBox="0 0 '+Wd+' '+Hd+'" xmlns="http://www.w3.org/2000/svg">';
+  s += '<rect x="'+padL+'" y="'+padT+'" width="'+iw+'" height="'+ih+'" fill="#FAFBFD" stroke="#D6DCE8"/>';
+  s += '<line x1="'+padL+'" y1="'+y(mid)+'" x2="'+(padL+iw)+'" y2="'+y(mid)+'" stroke="#999" stroke-dasharray="4,3"/>';
+  var pts = [];
+  DIMS.forEach(function(d,i){ pts.push([x(i), y(vals[d])]); });
+  s += '<polyline points="'+pts.map(function(p){return p[0]+","+p[1];}).join(" ")+'" fill="none" stroke="#1F3864" stroke-width="1.5"/>';
+  DIMS.forEach(function(d,i){
+    s += '<circle cx="'+pts[i][0]+'" cy="'+pts[i][1]+'" r="5" fill="'+COR_DIM[d]+'"/>';
+    s += '<text x="'+pts[i][0]+'" y="'+(Hd-8)+'" text-anchor="middle" font-size="12" font-family="Arial" font-weight="bold" fill="'+COR_DIM[d]+'">'+d+'</text>';
+    var vy = pts[i][1] - 9; if (vy < padT+8) vy = pts[i][1] + 16;
+    s += '<text x="'+pts[i][0]+'" y="'+vy+'" text-anchor="middle" font-size="10" font-family="Arial" fill="#333">'+vals[d]+'</text>';
+  });
+  s += '<text x="'+(padL-4)+'" y="'+(y(mid)+4)+'" text-anchor="end" font-size="9" font-family="Arial" fill="#999">média</text>';
+  s += '</svg></div>';
+  return s;
+}
+
+function renderResultado(sc){
+  var cls = classify(sc.G3);
+  document.getElementById("r-nome").textContent = pessoa.nome;
+  document.getElementById("r-meta").textContent = "Área: "+pessoa.area+" • Data: "+pessoa.data+" • Instrumento: DISC 28 blocos (escolha forçada)";
+
+  /* classificação */
+  var ctag = "";
+  if (cls.tipo === "equilibrado"){
+    ctag = '<p><span class="tag">Perfil equilibrado</span></p><p>Nenhuma dimensão se destacou claramente acima da média. Isso pode indicar um estilo flexível, que se adapta ao contexto — ou respostas muito neutras. Vale refazer o teste em outro momento ou validar na conversa de devolutiva.</p>';
+  } else {
+    var rot = NOME_DIM[cls.primario] + (cls.secundario ? " + " + NOME_DIM[cls.secundario] : "");
+    var sigla = cls.primario + (cls.secundario ? cls.secundario : "");
+    ctag = '<p><span class="tag">Perfil '+sigla+'</span><span class="tag" style="background:#5A6B8C;">'+rot+'</span><span class="tag" style="background:#8895AD;">intensidade '+cls.intensidade+'</span></p>';
+  }
+  document.getElementById("r-classificacao").innerHTML = ctag;
+
+  /* pills por dimensão */
+  var pills = "";
+  DIMS.forEach(function(d){
+    pills += '<div class="pill" style="border-top:4px solid '+COR_DIM[d]+';"><b>'+(sc.G3[d]>0?"+":"")+sc.G3[d]+'</b><span>'+NOME_DIM[d]+' ('+d+')<br>MAIS: '+sc.M[d]+' • MENOS: '+sc.L[d]+'</span></div>';
+  });
+  document.getElementById("r-dims").innerHTML = pills;
+
+  /* gráficos */
+  var g = "";
+  g += svgGrafico(sc.M, 0, NB, NB/4, "Gráfico I — Estilo adaptado", "Como você se apresenta no trabalho (respostas MAIS)", false);
+  g += svgGrafico(sc.L, 0, NB, NB/4, "Gráfico II — Sob pressão", "Tendência instintiva (respostas MENOS, eixo invertido)", true);
+  g += svgGrafico(sc.G3, -NB, NB, 0, "Gráfico III — Autoimagem", "Síntese: MAIS menos MENOS (base da classificação)", false);
+  document.getElementById("r-graficos").innerHTML = g;
+
+  /* descrição */
+  var desc = "";
+  if (cls.primario){
+    var p = PERFIS[cls.primario];
+    desc += "<h3>"+p.titulo+" — dimensão predominante</h3><p>"+p.resumo+"</p>";
+    desc += "<h3>Pontos fortes típicos</h3><ul>"+p.forte.map(function(x){return "<li>"+x+"</li>";}).join("")+"</ul>";
+    desc += "<h3>Pontos de atenção</h3><ul>"+p.atencao.map(function(x){return "<li>"+x+"</li>";}).join("")+"</ul>";
+    desc += "<h3>Comportamento sob pressão</h3><p>"+p.pressao+"</p>";
+    desc += "<h3>Como se comunicar com este perfil</h3><p>"+p.comunicacao+"</p>";
+    desc += "<h3>Motivadores</h3><p>"+p.motivadores+"</p>";
+    desc += "<h3>Ambiente ideal</h3><p>"+p.ambiente+"</p>";
+    if (cls.secundario){
+      var chave = cls.primario + cls.secundario;
+      if (COMBOS[chave]) desc += "<h3>Combinação "+chave+"</h3><p>"+COMBOS[chave]+"</p>";
+    }
+    /* diferença adaptado vs pressão */
+    var ordM = DIMS.slice().sort(function(a,b){ return sc.M[b]-sc.M[a]; });
+    var ordL = DIMS.slice().sort(function(a,b){ return sc.L[a]-sc.L[b]; });
+    var unicoM = sc.M[ordM[0]] - sc.M[ordM[1]] >= 2;
+    var unicoL = sc.L[ordL[1]] - sc.L[ordL[0]] >= 2;
+    if (unicoM && unicoL && ordM[0] !== ordL[0]){
+      desc += "<h3>Adaptação de estilo</h3><p>Seu estilo adaptado (Gráfico I, predominância "+ordM[0]+") difere da sua tendência sob pressão (Gráfico II, predominância "+ordL[0]+"). Isso sugere que o ambiente de trabalho pede um comportamento diferente do seu instinto natural — tema que vale explorar na devolutiva: esse esforço de adaptação custa energia.</p>";
+    }
+  }
+  document.getElementById("r-descricao").innerHTML = desc;
+
+  /* aderência */
+  var ads = aderencia(sc.G3);
+  var ah = "";
+  ads.forEach(function(a){
+    ah += '<div class="adr"><div class="rot"><span><b>'+a.nome+'</b> <span style="color:#777;font-size:12px;">('+a.obs+')</span></span><span><b>'+a.score+'%</b></span></div><div class="tr"><div style="width:'+a.score+'%;"></div></div></div>';
+  });
+  document.getElementById("r-aderencia").innerHTML = ah;
+
+  /* resumo para copiar */
+  var sigla2 = cls.primario ? (cls.primario + (cls.secundario||"")) : "equilibrado";
+  ultimoResumo = "RESULTADO DISC — " + pessoa.nome + "\n" +
+    "Área: " + pessoa.area + " | Data: " + pessoa.data + "\n" +
+    "Perfil: " + sigla2 + (cls.intensidade ? " (intensidade "+cls.intensidade+")" : "") + "\n" +
+    "Pontuação (MAIS-MENOS): D " + fmt(sc.G3.D) + " | I " + fmt(sc.G3.I) + " | S " + fmt(sc.G3.S) + " | C " + fmt(sc.G3.C) + "\n" +
+    "MAIS: D " + sc.M.D + ", I " + sc.M.I + ", S " + sc.M.S + ", C " + sc.M.C + "\n" +
+    "MENOS: D " + sc.L.D + ", I " + sc.L.I + ", S " + sc.L.S + ", C " + sc.L.C + "\n" +
+    "Maior aderência: " + ads[0].nome + " (" + ads[0].score + "%), " + ads[1].nome + " (" + ads[1].score + "%)";
+}
+function fmt(v){ return (v>0?"+":"")+v; }
+
+function copiarResumo(){
+  var ok = function(){ var el = document.getElementById("copiado"); el.style.display="inline"; setTimeout(function(){el.style.display="none";},2500); };
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(ultimoResumo).then(ok, function(){ fallbackCopy(); ok(); });
+  } else { fallbackCopy(); ok(); }
+}
+function fallbackCopy(){
+  var ta = document.createElement("textarea");
+  ta.value = ultimoResumo; document.body.appendChild(ta); ta.select();
+  try{ document.execCommand("copy"); }catch(e){}
+  document.body.removeChild(ta);
+}
+</script>
+</body>
+</html>
