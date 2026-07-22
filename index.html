@@ -27,36 +27,45 @@
   button.btn:hover{background:var(--azul-claro);}
   button.btn.sec{background:#fff; color:var(--azul); border:1px solid var(--azul);}
   .hidden{display:none;}
+  /* cards das dimensões (intro) */
+  .dims{display:flex; flex-wrap:wrap; gap:10px; margin:14px 0;}
+  .dimcard{flex:1 1 180px; border:1px solid var(--borda); border-left:5px solid; border-radius:8px; padding:10px 12px;}
+  .dimcard b{font-size:14px; display:block; margin-bottom:2px;}
+  .dimcard span{font-size:12.5px; color:#444;}
   /* blocos do teste */
   .progresso{position:sticky; top:0; background:var(--cinza); padding:10px 0; z-index:5;}
   .barra{height:8px; background:#E0E5EF; border-radius:4px; overflow:hidden;}
   .barra div{height:100%; width:0; background:var(--azul); transition:width .2s;}
   .prog-txt{font-size:12px; color:#555; margin-top:4px;}
+  .secao-aviso{background:#fff; border:1px solid var(--borda); border-left:5px solid var(--azul); border-radius:8px; padding:12px 16px; margin-top:14px; font-size:13.5px;}
   .bloco{background:#fff; border:1px solid var(--borda); border-radius:8px; padding:16px 18px; margin-top:14px;}
   .bloco.err{border-color:var(--d); box-shadow:0 0 0 2px rgba(176,58,46,.15);}
   .bloco h4{font-size:14px; color:var(--azul); margin-bottom:8px;}
   table.tb{width:100%; border-collapse:collapse;}
-  table.tb th{font-size:11px; color:#666; text-transform:uppercase; letter-spacing:.5px; padding:4px 6px; text-align:center; width:70px;}
+  table.tb th{font-size:11px; color:#666; text-transform:uppercase; letter-spacing:.5px; padding:4px 6px; text-align:center; width:64px;}
   table.tb th.wcol{text-align:left; width:auto;}
-  table.tb td{padding:7px 6px; border-top:1px solid #EEF1F6; font-size:14px;}
+  table.tb td{padding:8px 6px; border-top:1px solid #EEF1F6; font-size:14px; vertical-align:middle;}
+  table.tb td .pal{font-weight:bold;}
+  table.tb td .expl{display:block; font-size:12px; color:#777; font-weight:normal; margin-top:1px;}
   table.tb td.rad{text-align:center;}
-  table.tb input[type=radio]{width:17px; height:17px; cursor:pointer; accent-color:var(--azul);}
+  table.tb input[type=radio]{width:18px; height:18px; cursor:pointer; accent-color:var(--azul);}
   .aviso-conflito{font-size:12px; color:var(--d); margin-top:6px; display:none;}
   /* resultado */
-  .tag{display:inline-block; background:var(--azul); color:#fff; border-radius:4px; padding:2px 10px; font-size:13px; margin-right:6px;}
+  .tag{display:inline-block; background:var(--azul); color:#fff; border-radius:4px; padding:2px 10px; font-size:13px; margin-right:6px; margin-bottom:4px;}
   .graficos{display:flex; flex-wrap:wrap; gap:16px; margin:14px 0;}
   .gbox{flex:1 1 240px; border:1px solid var(--borda); border-radius:8px; padding:10px; text-align:center;}
   .gbox h4{font-size:13px; color:var(--azul); margin-bottom:2px;}
   .gbox p{font-size:11px; color:#666; margin-bottom:6px;}
   .adr{margin:6px 0;}
-  .adr .rot{font-size:13px; display:flex; justify-content:space-between;}
+  .adr .rot{font-size:13px; display:flex; justify-content:space-between; gap:10px;}
   .adr .tr{height:10px; background:#E0E5EF; border-radius:5px; overflow:hidden; margin-top:3px;}
   .adr .tr div{height:100%; background:var(--azul);}
-  .nota{font-size:12px; color:#555; background:var(--cinza); border-left:3px solid var(--azul); padding:10px 12px; margin-top:14px;}
+  .nota{font-size:12.5px; color:#555; background:var(--cinza); border-left:3px solid var(--azul); padding:10px 12px; margin-top:14px;}
   .res-dim{display:flex; gap:10px; flex-wrap:wrap; margin:10px 0;}
   .res-dim .pill{flex:1 1 150px; border:1px solid var(--borda); border-radius:8px; padding:10px; text-align:center;}
   .res-dim .pill b{font-size:22px; display:block;}
   .res-dim .pill span{font-size:12px; color:#555;}
+  .inter{border:1px solid var(--borda); border-left:5px solid; border-radius:8px; padding:10px 14px; margin:8px 0; font-size:14px;}
   footer{margin-top:30px; text-align:center; font-size:11px; color:#888;}
   @media print{
     body{background:#fff;}
@@ -76,12 +85,21 @@
   <!-- TELA 1: INSTRUÇÕES -->
   <section id="tela-intro" class="card">
     <h2>Antes de começar</h2>
-    <p>Este questionário identifica seu <b>estilo comportamental predominante</b> segundo o modelo DISC (Dominância, Influência, Estabilidade e Conformidade). Ele mostra <b>como você tende a agir e se comunicar</b> — não mede competência, inteligência ou desempenho, e <b>não existe perfil certo ou errado</b>.</p>
+    <p>Este questionário identifica seu <b>estilo comportamental predominante</b> segundo o modelo DISC. Ele mostra <b>como você tende a agir, decidir e se comunicar no trabalho</b> — não mede competência, inteligência ou desempenho, e <b>não existe perfil certo ou errado</b>. Todos os quatro estilos são necessários numa equipe.</p>
+    <h3>As quatro dimensões</h3>
+    <div class="dims">
+      <div class="dimcard" style="border-left-color:#B03A2E;"><b style="color:#B03A2E;">D — Dominância</b><span>Como você enfrenta problemas e desafios. Alto D: direto, decidido, competitivo.</span></div>
+      <div class="dimcard" style="border-left-color:#C98A1B;"><b style="color:#C98A1B;">I — Influência</b><span>Como você se relaciona e influencia pessoas. Alto I: comunicativo, entusiasmado, sociável.</span></div>
+      <div class="dimcard" style="border-left-color:#4E7C4A;"><b style="color:#4E7C4A;">S — Estabilidade</b><span>Como você lida com ritmo e mudanças. Alto S: paciente, constante, cooperativo.</span></div>
+      <div class="dimcard" style="border-left-color:#1F3864;"><b style="color:#1F3864;">C — Conformidade</b><span>Como você lida com regras e qualidade. Alto C: preciso, analítico, disciplinado.</span></div>
+    </div>
+    <h3>Como responder</h3>
     <ul>
-      <li>São <b>28 blocos</b> com 4 características cada. Tempo estimado: <b>15 a 20 minutos</b>.</li>
-      <li>Em cada bloco, marque a característica que <b>MAIS</b> se parece com você e a que <b>MENOS</b> se parece com você (devem ser diferentes).</li>
-      <li>Responda pensando em <b>como você realmente é no dia a dia de trabalho</b>, não em como gostaria de ser.</li>
-      <li>Não pense demais: a primeira impressão costuma ser a mais fiel.</li>
+      <li>São <b>32 blocos</b> com 4 opções cada. Tempo estimado: <b>15 a 25 minutos</b>.</li>
+      <li>Em cada bloco, marque a opção que <b>MAIS</b> se parece com você e a que <b>MENOS</b> se parece com você (devem ser diferentes).</li>
+      <li>Cada opção tem uma breve explicação embaixo — leia se tiver dúvida sobre a palavra.</li>
+      <li>Responda pensando em <b>como você realmente é no dia a dia de trabalho</b>, não em como gostaria de ser. Não há resposta bonita: escolher com sinceridade é o que torna o resultado útil pra você.</li>
+      <li>Não pense demais: a primeira impressão costuma ser a mais fiel. Se as 4 opções parecerem verdadeiras (ou nenhuma), escolha a <i>relativamente</i> mais e menos parecida.</li>
       <li>O resultado é seu. Ele será usado apenas para desenvolvimento e melhoria da comunicação na equipe.</li>
     </ul>
     <label class="fld" for="nome">Nome</label>
@@ -105,7 +123,7 @@
   <section id="tela-teste" class="hidden">
     <div class="progresso no-print">
       <div class="barra"><div id="barra-fill"></div></div>
-      <div class="prog-txt" id="prog-txt">0 de 28 blocos respondidos</div>
+      <div class="prog-txt" id="prog-txt"></div>
     </div>
     <div id="blocos"></div>
     <div class="card no-print">
@@ -122,11 +140,12 @@
       <div id="r-classificacao"></div>
       <div class="res-dim" id="r-dims"></div>
       <div class="graficos" id="r-graficos"></div>
+      <div class="nota"><b>Como ler os gráficos:</b> a linha tracejada é a média. Pontos acima da média indicam uma dimensão presente no seu estilo; abaixo, uma dimensão que você usa pouco. O Gráfico I mostra o comportamento que você entende que o trabalho exige de você; o Gráfico II, sua reação mais instintiva, que aparece sob pressão; o Gráfico III combina os dois e é a base da classificação do seu perfil.</div>
       <div id="r-descricao"></div>
       <h3>Aderência natural às áreas de trabalho</h3>
       <p style="font-size:13px;color:#555;">Quanto o seu estilo comportamental converge, em tese, com as demandas típicas de cada área. <b>Aderência não é competência</b>: pessoas de qualquer perfil podem ter alto desempenho em qualquer área — o perfil indica o que tende a custar mais ou menos energia.</p>
       <div id="r-aderencia"></div>
-      <div class="nota"><b>Leitura responsável:</b> o DISC é uma ferramenta de autoconhecimento e comunicação baseada em autorrelato. Não deve ser usado isoladamente para decisões de contratação, promoção ou desligamento.</div>
+      <div class="nota"><b>Leitura responsável:</b> o DISC é uma ferramenta de autoconhecimento e comunicação baseada em autorrelato. Não deve ser usado isoladamente para decisões de contratação, promoção ou desligamento. Perfil é tendência, não rótulo: pessoas maduras transitam entre os quatro estilos conforme o contexto.</div>
       <div class="no-print" style="margin-top:18px;">
         <button class="btn" onclick="window.print()">Imprimir / salvar em PDF</button>
         <button class="btn sec" onclick="copiarResumo()">Copiar resumo para enviar</button>
@@ -140,44 +159,47 @@
 
 <script id="disc-logic">
 /* ===================== DADOS ===================== */
-/* 28 blocos; cada item: [palavra, dimensão]. Ordem das dimensões varia por bloco. */
+/* 32 blocos; cada item: [texto, dimensão, explicação]. Blocos 29-32 são frases situacionais. */
 var BLOCOS = [
-  [["Decidido","D"],["Comunicativo","I"],["Paciente","S"],["Detalhista","C"]],
-  [["Entusiasmado","I"],["Preciso","C"],["Competitivo","D"],["Calmo","S"]],
-  [["Constante","S"],["Direto","D"],["Cauteloso","C"],["Persuasivo","I"]],
-  [["Organizado","C"],["Leal","S"],["Sociável","I"],["Ousado","D"]],
-  [["Firme","D"],["Otimista","I"],["Tranquilo","S"],["Analítico","C"]],
-  [["Expressivo","I"],["Metódico","C"],["Determinado","D"],["Conciliador","S"]],
-  [["Estável","S"],["Enérgico","D"],["Criterioso","C"],["Envolvente","I"]],
-  [["Disciplinado","C"],["Prestativo","S"],["Animado","I"],["Assertivo","D"]],
-  [["Rápido para decidir","D"],["Inspirador","I"],["Bom ouvinte","S"],["Perfeccionista","C"]],
-  [["Extrovertido","I"],["Rigoroso com regras","C"],["Orientado a resultados","D"],["Cooperativo","S"]],
-  [["Previsível","S"],["Corajoso","D"],["Sistemático","C"],["Popular","I"]],
-  [["Prudente","C"],["Gentil","S"],["Convincente","I"],["Exigente","D"]],
-  [["Independente","D"],["Espontâneo","I"],["Acolhedor","S"],["Lógico","C"]],
-  [["Divertido","I"],["Exato","C"],["Focado em vencer","D"],["Sereno","S"]],
-  [["Moderado","S"],["Impulsionador","D"],["Reservado","C"],["Carismático","I"]],
-  [["Formal","C"],["Compreensivo","S"],["Alegre","I"],["Autoconfiante","D"]],
-  [["Dominante","D"],["Falante","I"],["Tolerante","S"],["Meticuloso","C"]],
-  [["Motivador","I"],["Questionador","C"],["Pioneiro","D"],["Constante na rotina","S"]],
-  [["Discreto","S"],["Objetivo","D"],["Ponderado","C"],["Caloroso","I"]],
-  [["Cuidadoso","C"],["Harmonioso","S"],["Influente","I"],["Ambicioso","D"]],
-  [["Resoluto","D"],["Contagiante","I"],["Persistente","S"],["Investigativo","C"]],
-  [["Amigável","I"],["Padronizado","C"],["Franco","D"],["Equilibrado","S"]],
-  [["Confiável","S"],["Ágil","D"],["Conservador","C"],["Aberto com as pessoas","I"]],
-  [["Racional","C"],["Solidário","S"],["Articulado","I"],["Batalhador","D"]],
-  [["Comandante","D"],["Espirituoso","I"],["Apaziguador","S"],["Escrupuloso","C"]],
-  [["Vibrante","I"],["Estudioso","C"],["Vigoroso","D"],["Zeloso","S"]],
-  [["Apoiador","S"],["Desafiador","D"],["Planejador","C"],["Encantador","I"]],
-  [["Focado na qualidade","C"],["Focado na estabilidade","S"],["Focado em relacionamentos","I"],["Focado em metas","D"]]
+  [["Decidido","D","decido rápido e sustento a decisão"],["Comunicativo","I","converso com facilidade com qualquer pessoa"],["Paciente","S","espero sem me irritar"],["Detalhista","C","reparo em detalhes que os outros não veem"]],
+  [["Entusiasmado","I","me empolgo e contagio os outros"],["Preciso","C","faço as coisas exatamente certas"],["Competitivo","D","gosto de vencer e ser o melhor"],["Calmo","S","mantenho a tranquilidade mesmo sob pressão"]],
+  [["Constante","S","mantenho o mesmo ritmo todos os dias"],["Direto","D","falo o que penso, sem rodeios"],["Cauteloso","C","penso bem antes de agir"],["Persuasivo","I","convenço as pessoas com facilidade"]],
+  [["Organizado","C","mantenho tudo em ordem e no lugar"],["Leal","S","mantenho compromisso com quem confio"],["Sociável","I","gosto de estar entre pessoas"],["Ousado","D","assumo riscos que outros evitam"]],
+  [["Firme","D","não mudo de posição por pressão"],["Otimista","I","espero o melhor das situações"],["Tranquilo","S","dificilmente algo me tira do sério"],["Analítico","C","examino os fatos antes de concluir"]],
+  [["Expressivo","I","demonstro o que sinto e penso"],["Metódico","C","sigo um método, passo a passo"],["Determinado","D","persigo o objetivo até alcançar"],["Conciliador","S","busco acordo entre as partes"]],
+  [["Estável","S","sou previsível e constante"],["Enérgico","D","tenho iniciativa e ritmo acelerado"],["Criterioso","C","uso critérios claros para julgar"],["Envolvente","I","atraio a atenção das pessoas"]],
+  [["Disciplinado","C","cumpro regras e horários à risca"],["Prestativo","S","ajudo sem que precisem pedir"],["Animado","I","trago energia para o ambiente"],["Assertivo","D","defendo minha posição com clareza"]],
+  [["Rápido para decidir","D","não fico adiando escolhas"],["Inspirador","I","motivo as pessoas a agir"],["Bom ouvinte","S","escuto com atenção de verdade"],["Perfeccionista","C","só entrego quando está impecável"]],
+  [["Extrovertido","I","puxo conversa e faço amizade fácil"],["Rigoroso com regras","C","sigo normas mesmo quando ninguém vê"],["Orientado a resultados","D","o que importa é entregar"],["Cooperativo","S","trabalho bem em grupo"]],
+  [["Previsível","S","as pessoas sabem o que esperar de mim"],["Corajoso","D","enfrento situações difíceis de frente"],["Sistemático","C","organizo o trabalho em etapas"],["Popular","I","sou conhecido e querido pelo grupo"]],
+  [["Prudente","C","evito riscos desnecessários"],["Gentil","S","trato todos com delicadeza"],["Convincente","I","ganho os outros pelo argumento"],["Exigente","D","cobro padrão alto de todos"]],
+  [["Independente","D","resolvo sozinho, sem depender dos outros"],["Espontâneo","I","ajo sem planejar demais"],["Acolhedor","S","faço as pessoas se sentirem bem"],["Lógico","C","raciocino com base em fatos"]],
+  [["Divertido","I","faço os outros rirem"],["Exato","C","não aceito o 'mais ou menos'"],["Focado em vencer","D","transformo tudo em desafio"],["Sereno","S","transmito paz a quem está perto"]],
+  [["Moderado","S","evito extremos e exageros"],["Impulsionador","D","empurro o grupo para frente"],["Reservado","C","guardo opiniões até ter certeza"],["Carismático","I","cativo as pessoas naturalmente"]],
+  [["Formal","C","prezo por postura e protocolo"],["Compreensivo","S","entendo os erros dos outros"],["Alegre","I","vejo o lado bom das coisas"],["Autoconfiante","D","confio na minha capacidade"]],
+  [["Dominante","D","assumo o comando naturalmente"],["Falante","I","me expresso muito e com facilidade"],["Tolerante","S","aceito jeitos diferentes do meu"],["Meticuloso","C","cuido de cada mínimo detalhe"]],
+  [["Motivador","I","levanto o ânimo da equipe"],["Questionador","C","pergunto o porquê das coisas"],["Pioneiro","D","gosto de ser o primeiro a fazer"],["Constante na rotina","S","prefiro o caminho conhecido"]],
+  [["Discreto","S","não gosto de chamar atenção"],["Objetivo","D","vou direto ao ponto"],["Ponderado","C","avalio prós e contras com calma"],["Caloroso","I","demonstro afeto pelas pessoas"]],
+  [["Cuidadoso","C","faço devagar para não errar"],["Harmonioso","S","evito atritos e mantenho a paz"],["Influente","I","minha opinião pesa no grupo"],["Ambicioso","D","quero sempre crescer e conquistar"]],
+  [["Resoluto","D","mantenho a decisão tomada"],["Contagiante","I","minha energia se espalha"],["Persistente","S","não desisto no meio do caminho"],["Investigativo","C","vou a fundo para entender"]],
+  [["Amigável","I","me dou bem com todo mundo"],["Padronizado","C","sigo o padrão estabelecido"],["Franco","D","digo a verdade mesmo quando dói"],["Equilibrado","S","mantenho constância emocional"]],
+  [["Confiável","S","cumpro o que prometo"],["Ágil","D","resolvo rápido o que aparece"],["Conservador","C","prefiro o comprovado ao novo"],["Aberto com as pessoas","I","falo de mim sem reservas"]],
+  [["Racional","C","separo emoção da decisão"],["Solidário","S","me importo com o problema do outro"],["Articulado","I","organizo bem as palavras"],["Batalhador","D","corro atrás sem esperar acontecer"]],
+  [["Comandante","D","dirijo pessoas com naturalidade"],["Espirituoso","I","tenho respostas rápidas e bem-humoradas"],["Apaziguador","S","acalmo conflitos entre pessoas"],["Escrupuloso","C","sigo a ética e a norma à risca"]],
+  [["Vibrante","I","vivo tudo com intensidade"],["Estudioso","C","busco aprender a fundo"],["Vigoroso","D","tenho energia para longas jornadas"],["Zeloso","S","cuido bem do que me confiam"]],
+  [["Apoiador","S","estou sempre pronto para ajudar"],["Desafiador","D","questiono o jeito como as coisas são"],["Planejador","C","penso antes em cada etapa"],["Encantador","I","conquisto as pessoas facilmente"]],
+  [["Focado em metas","D","persigo números e objetivos"],["Focado em relacionamentos","I","invisto nas pessoas"],["Focado na estabilidade","S","protejo o que já funciona"],["Focado na qualidade","C","faço bem-feito acima de tudo"]],
+  [["Gosto de assumir o comando","D",""],["Gosto de ser o centro das atenções","I",""],["Gosto de ambientes sem conflito","S",""],["Gosto de instruções claras e por escrito","C",""]],
+  [["Prefiro liderar a ser liderado","D",""],["Prefiro trabalhar com gente a trabalhar sozinho","I",""],["Prefiro rotina estável a surpresas","S",""],["Prefiro dados a opiniões","C",""]],
+  [["Fico incomodado com lentidão e enrolação","D",""],["Fico incomodado com ambientes frios e calados","I",""],["Fico incomodado com pressa e pressão","S",""],["Fico incomodado com trabalho malfeito","C",""]],
+  [["Sob estresse, fico impaciente e duro","D",""],["Sob estresse, falo demais e me disperso","I",""],["Sob estresse, me calo e aceito demais","S",""],["Sob estresse, fico crítico e travado","C",""]]
 ];
-var NB = BLOCOS.length; /* 28 */
+var NB = BLOCOS.length; /* 32 */
 var DIMS = ["D","I","S","C"];
 var NOME_DIM = {D:"Dominância", I:"Influência", S:"Estabilidade", C:"Conformidade"};
 var COR_DIM = {D:"#B03A2E", I:"#C98A1B", S:"#4E7C4A", C:"#1F3864"};
 
 /* ===================== APURAÇÃO ===================== */
-/* answers: array de NB itens {mais: idx 0-3, menos: idx 0-3} */
 function computeScores(answers){
   var M = {D:0,I:0,S:0,C:0}, L = {D:0,I:0,S:0,C:0};
   for (var b = 0; b < NB; b++){
@@ -196,7 +218,7 @@ function classify(G3){
   var prim = ord[0], sec = ord[1];
   if (G3[prim] <= 0) return {tipo:"equilibrado", primario:null, secundario:null, ordem:ord};
   var temSec = G3[sec] > 0 && G3[sec] >= 3;
-  var intens = G3[prim] >= 10 ? "alta" : (G3[prim] >= 5 ? "moderada" : "leve");
+  var intens = G3[prim] >= 12 ? "alta" : (G3[prim] >= 6 ? "moderada" : "leve");
   return {tipo: temSec ? "combo" : "puro", primario:prim, secundario: temSec ? sec : null, intensidade:intens, ordem:ord};
 }
 
@@ -210,7 +232,6 @@ var AREAS = [
   {nome:"Atendimento / Rotinas administrativas", w:{D:.10, I:.30, S:.35, C:.25}, obs:"constância, cordialidade e cuidado com o procedimento"}
 ];
 function aderencia(G3){
-  /* normaliza G3 de [-28..28] para [0..1] */
   var n = {};
   DIMS.forEach(function(d){ n[d] = (G3[d] + NB) / (2*NB); });
   return AREAS.map(function(a){
@@ -221,34 +242,38 @@ function aderencia(G3){
 
 /* ===================== TEXTOS DOS PERFIS ===================== */
 var PERFIS = {
-D:{titulo:"Dominância (D)", resumo:"Perfil orientado a resultados, desafios e decisão rápida.",
-  forte:["Assume responsabilidade e decide sob pressão","Foca no resultado e no essencial","Enfrenta conflitos e conversas difíceis de frente","Imprime ritmo e senso de urgência na equipe"],
-  atencao:["Pode atropelar processos e pessoas para chegar ao resultado","Impaciência com detalhes, rotina e reuniões longas","Tende a ouvir menos e delegar sem contexto suficiente","Pode ser percebido como duro ou insensível"],
+D:{titulo:"Dominância (D)", resumo:"Perfil orientado a resultados, desafios e decisão rápida. Pessoas com D alto assumem o problema, imprimem ritmo e preferem agir a esperar.",
+  forte:["Assume responsabilidade e decide sob pressão","Foca no resultado e no essencial, sem se perder em detalhes","Enfrenta conflitos e conversas difíceis de frente","Imprime ritmo e senso de urgência na equipe"],
+  atencao:["Pode atropelar processos e pessoas para chegar ao resultado","Impaciência com detalhes, rotina e reuniões longas","Tende a ouvir menos e delegar sem contexto suficiente","Pode ser percebido como duro ou insensível sem perceber"],
   pressao:"Sob pressão fica mais impositivo, encurta conversas e pode decidir sozinho sem consultar quem deveria.",
-  comunicacao:"Seja direto e objetivo: comece pela conclusão, apresente opções com prós e contras e evite rodeios. Combine prazos claros.",
+  comunicacao:"Seja direto e objetivo: comece pela conclusão, apresente opções com prós e contras e evite rodeios. Combine prazos claros e cumpra-os.",
   motivadores:"Autonomia, metas desafiadoras, poder de decisão, resultados visíveis.",
-  ambiente:"Ambientes com variedade, desafio e liberdade para decidir. Sofre em rotinas repetitivas e estruturas engessadas."},
-I:{titulo:"Influência (I)", resumo:"Perfil orientado a pessoas, comunicação e entusiasmo.",
-  forte:["Comunica, engaja e vende ideias com facilidade","Constrói rede de relacionamentos rapidamente","Traz energia e otimismo para a equipe","Lida bem com clientes, fornecedores e negociação relacional"],
-  atencao:["Pode dispersar, começar muito e concluir pouco","Tende a evitar conversas negativas e conflitos diretos","Menor atenção a detalhe, controle e follow-up","Pode priorizar ser aceito em vez de ser preciso"],
+  ambiente:"Ambientes com variedade, desafio e liberdade para decidir. Sofre em rotinas repetitivas e estruturas engessadas.",
+  dicas:["Pratique ouvir até o fim antes de responder — uma pergunta a mais antes de decidir custa pouco e evita retrabalho.","Explique o porquê das decisões: a equipe executa melhor o que entende.","Escolha as batalhas: nem toda discussão precisa ser vencida."]},
+I:{titulo:"Influência (I)", resumo:"Perfil orientado a pessoas, comunicação e entusiasmo. Pessoas com I alto engajam, vendem ideias e constroem pontes com facilidade.",
+  forte:["Comunica, engaja e vende ideias com naturalidade","Constrói rede de relacionamentos rapidamente","Traz energia e otimismo para a equipe","Lida bem com clientes, fornecedores e negociação relacional"],
+  atencao:["Pode dispersar: começa muito e conclui pouco","Tende a evitar conversas negativas e conflitos diretos","Menor atenção a detalhe, controle e follow-up","Pode priorizar ser aceito em vez de ser preciso"],
   pressao:"Sob pressão fala mais do que ouve, promete além do que consegue entregar e busca aprovação do grupo.",
-  comunicacao:"Dê espaço para conversa e reconhecimento, mas feche sempre com acordos escritos: o quê, quem e quando.",
+  comunicacao:"Dê espaço para conversa e reconhecimento sincero, mas feche sempre com acordos escritos: o quê, quem e quando.",
   motivadores:"Reconhecimento público, interação social, novidade, clima positivo.",
-  ambiente:"Ambientes com gente, movimento e visibilidade. Sofre em trabalho isolado e tarefas longas de detalhe."},
-S:{titulo:"Estabilidade (S)", resumo:"Perfil orientado a constância, cooperação e apoio ao grupo.",
-  forte:["Consistente e confiável no longo prazo","Bom ouvinte; acalma conflitos e sustenta o clima da equipe","Persistente: termina o que começa","Executa rotinas e processos com qualidade estável"],
+  ambiente:"Ambientes com gente, movimento e visibilidade. Sofre em trabalho isolado e tarefas longas de detalhe.",
+  dicas:["Feche todo compromisso por escrito: o quê, quem, quando.","Termine o que começou antes de abraçar a próxima ideia.","Treine dar retorno negativo: adiar a conversa difícil só aumenta o problema."]},
+S:{titulo:"Estabilidade (S)", resumo:"Perfil orientado a constância, cooperação e apoio ao grupo. Pessoas com S alto sustentam a equipe no longo prazo e concluem o que começam.",
+  forte:["Consistente e confiável: entrega sempre, sem alarde","Bom ouvinte; acalma conflitos e sustenta o clima da equipe","Persistente: termina o que começa","Executa rotinas e processos com qualidade estável"],
   atencao:["Resistência a mudanças bruscas e pressa","Dificuldade em dizer não e em se posicionar","Pode acomodar-se ao ritmo atual e evitar riscos necessários","Guarda insatisfações em vez de expressá-las"],
   pressao:"Sob pressão cede para evitar conflito, silencia discordâncias e pode aceitar sobrecarga sem sinalizar.",
   comunicacao:"Traga mudanças com antecedência e contexto, pergunte a opinião diretamente (não vai se voluntariar) e garanta segurança para discordar.",
   motivadores:"Segurança, estabilidade, apreço sincero, tempo para se adaptar, espírito de equipe.",
-  ambiente:"Ambientes previsíveis, com processos claros e relações de confiança. Sofre com mudanças frequentes sem explicação."},
-C:{titulo:"Conformidade (C)", resumo:"Perfil orientado a precisão, qualidade, regras e análise.",
+  ambiente:"Ambientes previsíveis, com processos claros e relações de confiança. Sofre com mudanças frequentes sem explicação.",
+  dicas:["Pratique dizer não e expressar discordância no momento, não depois.","Trate mudança como rotina nova, não como ameaça: peça o contexto de que você precisa.","Sinalize sobrecarga antes de estourar o prazo — pedir ajuda não é falhar."]},
+C:{titulo:"Conformidade (C)", resumo:"Perfil orientado a precisão, qualidade, regras e análise. Pessoas com C alto garantem o padrão, enxergam riscos e decidem com base em fatos.",
   forte:["Alto padrão de qualidade e atenção a detalhe","Decide com base em dados e critérios, não em impulso","Cumpre normas, prazos e procedimentos com rigor","Antecipa riscos e enxerga inconsistências que os outros não veem"],
   atencao:["Perfeccionismo pode atrasar entregas ('ótimo inimigo do bom')","Excesso de crítica — com os outros e consigo","Dificuldade de decidir sem todos os dados","Pode parecer frio ou distante nas relações"],
   pressao:"Sob pressão trava em análise, endurece com as regras e se fecha, evitando exposição até ter certeza.",
   comunicacao:"Traga dados, contexto e o porquê das coisas. Dê tempo para analisar antes de cobrar posição. Critique o trabalho, nunca a pessoa, e com fatos.",
   motivadores:"Qualidade reconhecida, regras claras, tempo para fazer bem-feito, especialização técnica.",
-  ambiente:"Ambientes organizados, com critérios definidos e baixa improvisação. Sofre com decisões de última hora e ambiguidade."}
+  ambiente:"Ambientes organizados, com critérios definidos e baixa improvisação. Sofre com decisões de última hora e ambiguidade.",
+  dicas:["Defina o que é 'bom o suficiente' antes de começar — e respeite esse limite.","Entregue a versão 80% para feedback cedo, em vez de polir no escuro.","Ao criticar, comece pelo que está certo: as pessoas ouvem melhor o reparo depois do reconhecimento."]}
 };
 var COMBOS = {
 "DI":"Combina foco em resultado com facilidade de influenciar pessoas: perfil típico de quem lidera pelo exemplo e pelo discurso, vende a meta e cobra a entrega. Atenção ao excesso de otimismo nos prazos e à impaciência com quem precisa de mais estrutura.",
@@ -263,6 +288,25 @@ var COMBOS = {
 "CI":"Precisão que sabe se comunicar: técnico que consegue explicar e convencer. Valioso em funções de análise que exigem interface com muita gente. Atenção ao desgaste em ambientes muito improvisados.",
 "SC":"Constância com precisão: perfil clássico de execução confiável — rotinas, processos, conciliações, documentação. A espinha dorsal operacional de uma equipe. Atenção à resistência silenciosa a mudanças e à dificuldade de se posicionar.",
 "CS":"Precisão com paciência: metódico, minucioso e estável. Excelente para qualidade, conformidade e processos críticos. Atenção ao ritmo mais lento sob prazos agressivos e à tendência de trabalhar isolado."
+};
+/* Como trabalhar com cada perfil, na visão de quem tem cada primário */
+var INTERACAO = {
+D:{D:"Dois D disputam o comando: combinem de antemão quem decide o quê e foquem no objetivo comum, não em quem ganha a discussão.",
+   I:"O colega I precisa de conversa e reconhecimento: reserve um tempo para ouvir antes de ir direto ao ponto, e ele vai remar com você.",
+   S:"O colega S precisa de contexto e tempo: anuncie mudanças com antecedência e não confunda o silêncio dele com concordância — pergunte.",
+   C:"O colega C precisa de dados e prazo para analisar: não force decisão de improviso; peça a análise com antecedência e ganhe um aliado rigoroso."},
+I:{D:"Com um colega D, vá direto ao ponto e leve opções prontas; deixe a conversa social para depois do assunto principal.",
+   I:"Dois I animam qualquer sala — e dispersam juntos: fechem toda conversa com o combinado por escrito (o quê, quem, quando).",
+   S:"O colega S fala menos, mas observa tudo: pergunte a opinião dele diretamente e dê espaço, sem atropelar com o seu entusiasmo.",
+   C:"O colega C desconfia de entusiasmo sem dados: leve números, seja preciso no que promete e cumpra o combinado."},
+S:{D:"O colega D não quer rodeios: treine dizer discordâncias na hora, com objetividade — ele respeita quem se posiciona.",
+   I:"O colega I muda de assunto rápido: ajude a aterrissar as ideias dele em passos concretos, sem apagar o entusiasmo.",
+   S:"Dois S mantêm a paz — às vezes paz demais: combinem trazer os problemas à mesa mesmo quando incomoda.",
+   C:"Com um colega C você tem a paciência em comum: cuidado para a dupla não adiar decisões esperando o cenário perfeito."},
+C:{D:"O colega D decide antes de você terminar a análise: entregue a conclusão primeiro e o detalhamento depois, se ele pedir.",
+   I:"O colega I improvisa e arredonda: em vez de só apontar o erro, ofereça a estrutura que falta para a ideia dele ficar de pé.",
+   S:"O colega S aceita seu rigor, mas sofre calado com críticas secas: suavize a forma e mantenha o conteúdo.",
+   C:"Dois C elevam o padrão — e o prazo: definam juntos o que é 'bom o suficiente' antes de começar."}
 };
 </script>
 
@@ -296,14 +340,18 @@ function montarBlocos(){
   var cont = document.getElementById("blocos");
   var html = "";
   for (var b=0;b<NB;b++){
+    if (b === 28){
+      html += '<div class="secao-aviso"><b>Blocos finais (29 a 32):</b> agora são frases. Continue igual — marque a que <b>MAIS</b> combina com você e a que <b>MENOS</b> combina.</div>';
+    }
     html += '<div class="bloco" id="bloco-'+b+'"><h4>Bloco '+(b+1)+' de '+NB+'</h4>';
     html += '<table class="tb"><tr><th class="wcol"></th><th>MAIS parecido</th><th>MENOS parecido</th></tr>';
     for (var w=0;w<4;w++){
-      html += '<tr><td>'+BLOCOS[b][w][0]+'</td>';
+      var it = BLOCOS[b][w];
+      html += '<tr><td><span class="pal">'+it[0]+'</span>'+(it[2] ? '<span class="expl">'+it[2]+'</span>' : '')+'</td>';
       html += '<td class="rad"><input type="radio" name="mais-'+b+'" onclick="marcar('+b+',\'mais\','+w+')"></td>';
       html += '<td class="rad"><input type="radio" name="menos-'+b+'" onclick="marcar('+b+',\'menos\','+w+')"></td></tr>';
     }
-    html += '</table><div class="aviso-conflito" id="conf-'+b+'">A mesma característica não pode ser MAIS e MENOS ao mesmo tempo.</div></div>';
+    html += '</table><div class="aviso-conflito" id="conf-'+b+'">A mesma opção não pode ser MAIS e MENOS ao mesmo tempo.</div></div>';
   }
   cont.innerHTML = html;
   atualizarProgresso();
@@ -314,7 +362,6 @@ function marcar(b, tipo, w){
   var conf = document.getElementById("conf-"+b);
   if (respostas[b].mais != null && respostas[b].mais === respostas[b].menos){
     conf.style.display = "block";
-    /* desfaz a marcação atual */
     respostas[b][tipo] = null;
     var radios = document.getElementsByName(tipo+"-"+b);
     for (var i=0;i<radios.length;i++) radios[i].checked = false;
@@ -360,7 +407,6 @@ function finalizar(){
 var ultimoResumo = "";
 
 function svgGrafico(vals, minV, maxV, mid, titulo, sub, invertido){
-  /* vals: {D,I,S,C} — desenha pontos ligados por linha, midline tracejada */
   var Wd=230, Hd=190, padL=28, padR=10, padT=14, padB=26;
   var iw = Wd-padL-padR, ih = Hd-padT-padB;
   function y(v){
@@ -390,12 +436,11 @@ function svgGrafico(vals, minV, maxV, mid, titulo, sub, invertido){
 function renderResultado(sc){
   var cls = classify(sc.G3);
   document.getElementById("r-nome").textContent = pessoa.nome;
-  document.getElementById("r-meta").textContent = "Área: "+pessoa.area+" • Data: "+pessoa.data+" • Instrumento: DISC 28 blocos (escolha forçada)";
+  document.getElementById("r-meta").textContent = "Área: "+pessoa.area+" • Data: "+pessoa.data+" • Instrumento: DISC 32 blocos (escolha forçada)";
 
-  /* classificação */
   var ctag = "";
   if (cls.tipo === "equilibrado"){
-    ctag = '<p><span class="tag">Perfil equilibrado</span></p><p>Nenhuma dimensão se destacou claramente acima da média. Isso pode indicar um estilo flexível, que se adapta ao contexto — ou respostas muito neutras. Vale refazer o teste em outro momento ou validar na conversa de devolutiva.</p>';
+    ctag = '<p><span class="tag">Perfil equilibrado</span></p><p>Nenhuma dimensão se destacou claramente acima da média. Isso pode significar duas coisas: um estilo realmente flexível, que se adapta ao que o contexto pede — ou respostas muito neutras/cautelosas. Vale refazer o teste em outro momento, respondendo com a primeira impressão, ou conversar sobre o resultado na devolutiva.</p>';
   } else {
     var rot = NOME_DIM[cls.primario] + (cls.secundario ? " + " + NOME_DIM[cls.secundario] : "");
     var sigla = cls.primario + (cls.secundario ? cls.secundario : "");
@@ -403,21 +448,18 @@ function renderResultado(sc){
   }
   document.getElementById("r-classificacao").innerHTML = ctag;
 
-  /* pills por dimensão */
   var pills = "";
   DIMS.forEach(function(d){
     pills += '<div class="pill" style="border-top:4px solid '+COR_DIM[d]+';"><b>'+(sc.G3[d]>0?"+":"")+sc.G3[d]+'</b><span>'+NOME_DIM[d]+' ('+d+')<br>MAIS: '+sc.M[d]+' • MENOS: '+sc.L[d]+'</span></div>';
   });
   document.getElementById("r-dims").innerHTML = pills;
 
-  /* gráficos */
   var g = "";
   g += svgGrafico(sc.M, 0, NB, NB/4, "Gráfico I — Estilo adaptado", "Como você se apresenta no trabalho (respostas MAIS)", false);
   g += svgGrafico(sc.L, 0, NB, NB/4, "Gráfico II — Sob pressão", "Tendência instintiva (respostas MENOS, eixo invertido)", true);
   g += svgGrafico(sc.G3, -NB, NB, 0, "Gráfico III — Autoimagem", "Síntese: MAIS menos MENOS (base da classificação)", false);
   document.getElementById("r-graficos").innerHTML = g;
 
-  /* descrição */
   var desc = "";
   if (cls.primario){
     var p = PERFIS[cls.primario];
@@ -425,14 +467,13 @@ function renderResultado(sc){
     desc += "<h3>Pontos fortes típicos</h3><ul>"+p.forte.map(function(x){return "<li>"+x+"</li>";}).join("")+"</ul>";
     desc += "<h3>Pontos de atenção</h3><ul>"+p.atencao.map(function(x){return "<li>"+x+"</li>";}).join("")+"</ul>";
     desc += "<h3>Comportamento sob pressão</h3><p>"+p.pressao+"</p>";
-    desc += "<h3>Como se comunicar com este perfil</h3><p>"+p.comunicacao+"</p>";
+    desc += "<h3>Como os outros devem se comunicar com você</h3><p>"+p.comunicacao+"</p>";
     desc += "<h3>Motivadores</h3><p>"+p.motivadores+"</p>";
     desc += "<h3>Ambiente ideal</h3><p>"+p.ambiente+"</p>";
     if (cls.secundario){
       var chave = cls.primario + cls.secundario;
-      if (COMBOS[chave]) desc += "<h3>Combinação "+chave+"</h3><p>"+COMBOS[chave]+"</p>";
+      if (COMBOS[chave]) desc += "<h3>Sua combinação: "+chave+"</h3><p>"+COMBOS[chave]+"</p>";
     }
-    /* diferença adaptado vs pressão */
     var ordM = DIMS.slice().sort(function(a,b){ return sc.M[b]-sc.M[a]; });
     var ordL = DIMS.slice().sort(function(a,b){ return sc.L[a]-sc.L[b]; });
     var unicoM = sc.M[ordM[0]] - sc.M[ordM[1]] >= 2;
@@ -440,10 +481,14 @@ function renderResultado(sc){
     if (unicoM && unicoL && ordM[0] !== ordL[0]){
       desc += "<h3>Adaptação de estilo</h3><p>Seu estilo adaptado (Gráfico I, predominância "+ordM[0]+") difere da sua tendência sob pressão (Gráfico II, predominância "+ordL[0]+"). Isso sugere que o ambiente de trabalho pede um comportamento diferente do seu instinto natural — tema que vale explorar na devolutiva: esse esforço de adaptação custa energia.</p>";
     }
+    desc += "<h3>Dicas de desenvolvimento para o seu perfil</h3><ul>"+p.dicas.map(function(x){return "<li>"+x+"</li>";}).join("")+"</ul>";
+    desc += "<h3>Como trabalhar melhor com cada perfil</h3>";
+    DIMS.forEach(function(d){
+      desc += '<div class="inter" style="border-left-color:'+COR_DIM[d]+';"><b style="color:'+COR_DIM[d]+';">Com um colega '+d+' ('+NOME_DIM[d]+'):</b> '+INTERACAO[cls.primario][d]+'</div>';
+    });
   }
   document.getElementById("r-descricao").innerHTML = desc;
 
-  /* aderência */
   var ads = aderencia(sc.G3);
   var ah = "";
   ads.forEach(function(a){
@@ -451,7 +496,6 @@ function renderResultado(sc){
   });
   document.getElementById("r-aderencia").innerHTML = ah;
 
-  /* resumo para copiar */
   var sigla2 = cls.primario ? (cls.primario + (cls.secundario||"")) : "equilibrado";
   ultimoResumo = "RESULTADO DISC — " + pessoa.nome + "\n" +
     "Área: " + pessoa.area + " | Data: " + pessoa.data + "\n" +
