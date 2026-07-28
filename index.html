@@ -174,7 +174,8 @@
       <p style="font-size:13px;color:#555;">Quanto o seu estilo converge, em tese, com as demandas típicas de cada área. <b>Aderência não é competência</b> — o perfil indica o que tende a custar mais ou menos energia.</p>
       <div id="r-aderencia"></div>
       <div class="nota"><b>Leitura responsável:</b> o DISC é uma ferramenta de autoconhecimento e comunicação baseada em autorrelato. Não deve ser usado isoladamente para decisões de contratação, promoção ou desligamento. Perfil é tendência, não rótulo — e o resultado reflete o momento atual, podendo mudar com contexto e função.</div>
-      <div class="no-print" style="margin-top:18px;">
+      <p id="envio-status" style="font-size:13px; color:#555; margin-top:14px;"></p>
+      <div class="no-print" style="margin-top:6px;">
         <button class="btn" onclick="window.print()">Imprimir / salvar em PDF</button>
         <button class="btn sec" onclick="copiarResumo()">Copiar resumo para enviar</button>
         <span id="copiado" style="font-size:12px;color:var(--s);display:none;">Resumo copiado!</span>
@@ -405,6 +406,8 @@ C:{D:"O colega D decide antes de você terminar a análise: entregue a conclusã
 
 <script>
 /* ===================== INTERFACE ===================== */
+/* Coletor de resultados (Apps Script — planilha + e-mail). */
+var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzNl1t_1Sc5Jz4x6cfDDtkf_9eX1qOBG6ALmpeXoRoYC-rXDeEFb2Yn8kV-PSqIwxsO/exec";
 var sel1 = [], sel2 = [];
 var pessoa = {nome:"", area:"", data:""};
 
@@ -598,6 +601,32 @@ function renderResultado(atual, exig){
     "Esforço de adaptação: " + ind.esforco.v + "% (" + ind.esforco.lb + ") | Alinhamento: " + ind.alinhamento.v + "%\n" +
     "Itens marcados: etapa 1 = " + atual.tot + ", etapa 2 = " + exig.tot + "\n" +
     "Maior aderência: " + ads[0].nome + " (" + ads[0].score + "%), " + ads[1].nome + " (" + ads[1].score + "%)";
+
+  enviarResultado({
+    nome: pessoa.nome, area: pessoa.area,
+    perfil: sigla2, intensidade: cls.intensidade || "",
+    atualD: atual.pct.D, atualI: atual.pct.I, atualS: atual.pct.S, atualC: atual.pct.C,
+    exigD: exig.pct.D, exigI: exig.pct.I, exigS: exig.pct.S, exigC: exig.pct.C,
+    esforco: ind.esforco.v, alinhamento: ind.alinhamento.v,
+    tot1: atual.tot, tot2: exig.tot,
+    aderencia: ads[0].nome + " (" + ads[0].score + "%)"
+  });
+}
+
+function enviarResultado(p){
+  var el = document.getElementById("envio-status");
+  if (!SCRIPT_URL){ el.textContent = ""; return; }
+  el.textContent = "Enviando resultado ao RH…";
+  fetch(SCRIPT_URL, { method: "POST", headers: {"Content-Type": "text/plain;charset=utf-8"}, body: JSON.stringify(p) })
+    .then(function(r){ return r.json(); })
+    .then(function(j){
+      el.textContent = j && j.ok ? "Resultado registrado automaticamente. Você não precisa fazer mais nada — mas pode salvar seu PDF." :
+        "Não foi possível registrar automaticamente. Use o botão 'Copiar resumo para enviar'.";
+    })
+    .catch(function(){
+      try { fetch(SCRIPT_URL, { method: "POST", mode: "no-cors", body: JSON.stringify(p) }); } catch(e) {}
+      el.textContent = "Resultado enviado (sem confirmação). Por garantia, use também o botão 'Copiar resumo para enviar'.";
+    });
 }
 function li(x){ return "<li>"+x+"</li>"; }
 function indBar(nome, v, lb, exp){
